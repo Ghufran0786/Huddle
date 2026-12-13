@@ -1,0 +1,17 @@
+# Local development only (`bunx wrangler dev`). Copy to .dev.vars — never commit it.
+# In production these are set with `bunx wrangler secret put <NAME>`.
+
+DEEPGRAM_API_KEY=
+OPENROUTER_API_KEY=
+AI_MODEL=openai/gpt-5.4
+
+# Better Auth
+BETTER_AUTH_SECRET=your-random-secret-here
+BETTER_AUTH_URL=http://localhost:8787
+
+# Comma-separated emails that are auto-approved admins
+ADMIN_EMAILS=you@example.com
+
+# Quota (dry-run consumption ON; enforcement OFF)
+QUOTA_ENFORCEMENT=false
+QUOTA_RECORD_CONSUMPTION=true

@@ -1,0 +1,50 @@
+name = "huddle-api"
+main = "src/index.ts"
+compatibility_date = "2025-03-25"
+compatibility_flags = ["nodejs_compat"]
+
+[observability]
+enabled = true
+
+[observability.logs]
+enabled = true
+invocation_logs = true
+
+[observability.traces]
+enabled = false
+
+[triggers]
+crons = []
+
+# Create with: bunx wrangler d1 create huddle-db   (paste the printed database_id below)
+[[d1_databases]]
+binding = "DB"
+database_name = "huddle-db"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+migrations_dir = "drizzle"
+
+# Create with: bunx wrangler kv namespace create CONFIG_KV   (paste the printed id below)
+[[kv_namespaces]]
+binding = "CONFIG_KV"
+id = "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"
+
+[[unsafe.bindings]]
+name = "COMPLETION_LIMITER"
+type = "ratelimit"
+namespace_id = "1001"
+simple = { limit = 30, period = 60 }
+
+[vars]
+QUOTA_ENFORCEMENT = "false"
+QUOTA_RECORD_CONSUMPTION = "true"
+# The email(s) you will sign up with. Admins are auto-approved and can approve others.
+ADMIN_EMAILS = "you@example.com"
+# Your worker URL, printed by `wrangler deploy` (https://huddle-api.<your-subdomain>.workers.dev)
+BETTER_AUTH_URL = "https://huddle-api.your-subdomain.workers.dev"
+# Any OpenRouter model id, see https://openrouter.ai/models (e.g. openai/gpt-5.4, openai/gpt-5.1, google/gemini-2.5-flash)
+AI_MODEL = "openai/gpt-5.4"
+
+# Secrets (never put these in this file). Set them with:
+#   bunx wrangler secret put BETTER_AUTH_SECRET
+#   bunx wrangler secret put DEEPGRAM_API_KEY
+#   bunx wrangler secret put OPENROUTER_API_KEY

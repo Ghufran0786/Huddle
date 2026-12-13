@@ -1,0 +1,44 @@
+const DEV_CSP =
+  "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self' 'unsafe-eval' 'unsafe-inline' https://*.i.posthog.com; connect-src 'self' http://localhost:8787 https://*.workers.dev wss://*.workers.dev https://*.i.posthog.com https://*.deepgram.com https://api.deepgram.com wss://*.deepgram.com ws://localhost:* ws://127.0.0.1:*; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.i.posthog.com; font-src 'self' data:; media-src 'self' blob:;";
+
+const devSecurityHeaders = [
+  {
+    source: "/(.*)",
+    headers: [
+      {
+        key: "X-Content-Type-Options",
+        value: "nosniff",
+      },
+      {
+        key: "X-Frame-Options",
+        value: "DENY",
+      },
+      {
+        key: "Referrer-Policy",
+        value: "strict-origin-when-cross-origin",
+      },
+      {
+        key: "Content-Security-Policy",
+        value: DEV_CSP,
+      },
+    ],
+  },
+];
+
+/** @type {import('next').NextConfig} */
+const nextConfig = {
+  output: "export",
+  assetPrefix: process.env.NODE_ENV === "development" ? undefined : "./",
+  images: {
+    unoptimized: true,
+  },
+  ...(process.env.NODE_ENV === "development"
+    ? {
+        async headers() {
+          return devSecurityHeaders;
+        },
+      }
+    : {}),
+};
+
+export default nextConfig;
