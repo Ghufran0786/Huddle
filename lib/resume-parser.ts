@@ -1,6 +1,7 @@
 /** Parse resume files (txt, pdf, docx) into plain text for interview context. */
 
-const MAX_CHARS = 6000;
+/** Matches the worker's MAX_RESUME_TEXT_CHARS. */
+const MAX_CHARS = 20_000;
 
 const ALLOWED_EXTENSIONS = new Set(["txt", "pdf", "docx"]);
 
